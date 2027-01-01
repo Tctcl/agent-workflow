@@ -32,11 +32,17 @@ I'm harness-independent: mostly Claude Code and OpenCode, Antigravity when it fi
 
 Then steal from [`templates/`](templates/) and skim [`examples/`](examples/).
 
+## What you are adopting
+
+Not my skills, my prompts, or my tool config. Those are personal, and they would not fit your projects anyway.
+
+You are adopting a way of working: write the map down, pick the cheapest model that can do the task, put workers in their own worktrees, read every diff, and keep the risky decisions with a human. Your agent takes the ideas and fits them to your setup.
+
 ## Send it to your agent
 
 Paste this into Claude Code, OpenCode, Antigravity, Codex, Cursor, or whatever you use:
 
-> Read https://github.com/Tctcl/agent-workflow and follow the `AGENTS.md` there. Adapt the parts that fit my setup. Ask before you write or change anything.
+> Read https://github.com/Tctcl/agent-workflow. Don't copy its setup. First look at how I work now, then work out with me what my workspace should look like and how much of my old setup to change. Discuss it with me before writing anything.
 
 Or clone it and open the folder:
 
@@ -44,7 +50,15 @@ Or clone it and open the folder:
 gh repo clone Tctcl/agent-workflow
 ```
 
-Your agent will inspect your existing setup first, ask a few questions, propose a small plan, and only then write files. It will not install anything or overwrite what already works.
+Your agent will not dump this repo into your files. It should:
+
+1. look at your projects, repos, notes and tools first
+2. tell you what you already have and what is worth keeping
+3. show you what your workspace could look like, with options for how much to change
+4. discuss it with you and wait for your decision before writing anything
+5. start with one pilot project and move carefully, archiving instead of deleting
+
+You don't have to reset. "Keep most of it, add one brief and a notes file" is a real outcome, and usually the right first step. The full process your agent follows is in [`docs/06-adaptation-playbook.md`](docs/06-adaptation-playbook.md).
 
 ## What's inside
 
@@ -97,6 +111,9 @@ Cheap models fail at ambiguity and long feedback loops, not at coding. Give them
 
 **Can I use this with just one tool?**
 Yes. The orchestrator session can spawn cheap subagents or background runs of the same harness. Briefs, notes, worktrees, and gates work either way.
+
+**Do I have to copy your setup or start over?**
+No. Your agent should adapt the ideas to what you already have. If you do want a fresh start, it happens beside the old workspace, with the old one archived and projects moved one at a time. A reset is a migration, not a wipe.
 
 **Is this a framework I install?**
 No. Nothing to install, no plugin. It's files and conventions. Take what works, delete the rest.
