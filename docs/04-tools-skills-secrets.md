@@ -12,6 +12,8 @@ In rough order of preference:
 
 Prefer a CLI when the task is "run this and read the result". Use an MCP server when the tool is inherently stateful or the structured calls are much safer. Test both when unsure; either is fine.
 
+Tools also split by role: the orchestrator's harness plans and reviews while a different harness's CLI runs the cheap workers in the background. That pattern, with commands, is in [`08-orchestration-and-models.md`](08-orchestration-and-models.md).
+
 ## Write tool notes once, globally
 
 When a CLI is installed, add a short entry to the **global brief**. It is the only thing loaded in every session, so keep it tight.

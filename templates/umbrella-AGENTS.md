@@ -17,6 +17,12 @@
 - `<docs/plan.md>` — <what it holds>.
 - `<child-repo>/AGENTS.md` — <how that piece works>.
 
+## Workers (delete this section if the project does not use parallel workers)
+
+- Spawn: `opencode run --model <cheap-model> --auto --title "<task>" "<prompt>" </dev/null` from inside the worktree. `</dev/null` is required or it hangs.
+- Worktrees: `<worktrees>/<project>/<slug>`, branch `wt/<slug>`, one writer per worktree.
+- Cap: up to 5 workers at once. Lead reads every diff and runs checks at the merge boundary; workers never push or merge. Full pattern: `docs/08-orchestration-and-models.md` in the agent-workflow repo.
+
 ## Facts (as of <date>)
 
 - <Only facts agents keep getting wrong or cannot discover quickly: live URLs, which repo is canonical, what is archived.>

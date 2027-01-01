@@ -15,7 +15,7 @@ The brief does not need to teach the agent how to program. It needs to orient it
 
 A good test for any line in a brief: **if this line were missing, what would the agent get wrong?** If the answer is "nothing, it would just figure it out", delete it.
 
-## Seven principles
+## Eight principles
 
 ### 1. Truth on disk, not in memory
 Every session starts blank. Whatever the next session needs to know must be in a file: a brief, notes, a handover doc, a plan. Chat history is not a storage medium.
@@ -57,6 +57,9 @@ A brief that fits on a page gets read. A 500-line manual gets skimmed, or worse,
 
 If a rule only says "be careful" or "write clean code", it is noise. Keep rules you would actually enforce.
 
+### 8. Cheapest model that can do the job
+Use the cheapest model that can reliably finish the task. A strong model plans, debugs, and reviews; cheap models implement bounded tasks in their own worktrees, up to five at a time. Read every diff, run the checks, and escalate when a worker fails twice. Don't marry a model or a harness: switch whenever something cheaper or better appears. The full pattern, commands included, is in [`08-orchestration-and-models.md`](08-orchestration-and-models.md).
+
 ## What belongs in a brief
 
 - What this is, in one or two lines, and its status if it matters.
@@ -78,4 +81,4 @@ If a rule only says "be careful" or "write clean code", it is noise. Keep rules 
 
 ## A note on tools
 
-CLIs first, MCP servers when they add something, skills for long or repeated know-how, subagents for parallel or bounded work. But none of that is the point of this repo: the point is that the notes on disk let any agent, in any tool, find the right thing and do the right thing. File names can change; the patterns carry over. See [`04-tools-skills-secrets.md`](04-tools-skills-secrets.md) and [`07-tool-map.md`](07-tool-map.md).
+CLIs first, MCP servers when they add something, skills for long or repeated know-how, background workers for parallel or bounded work. But none of that is the point of this repo: the point is that the notes on disk let any agent, in any tool, find the right thing and do the right thing. File names can change; the patterns carry over. See [`04-tools-skills-secrets.md`](04-tools-skills-secrets.md), [`08-orchestration-and-models.md`](08-orchestration-and-models.md), and [`07-tool-map.md`](07-tool-map.md).

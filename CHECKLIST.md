@@ -19,6 +19,8 @@
 - [ ] Global brief is under ~80 lines; project brief around a page.
 - [ ] Facts are dated, decisions name the owner, proposals are marked as proposals, open questions stay open.
 - [ ] Existing files were merged, not replaced.
+- [ ] Anything tool-specific is optional hardening; the portable part (briefs, notes, git) comes first.
+- [ ] If parallel workers are part of the plan: one worktree per task, a bounded worker prompt, a cap of at most five, and the lead-reviews-every-diff rule are written down.
 
 ## Before you call it done
 

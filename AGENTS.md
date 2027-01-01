@@ -9,7 +9,7 @@ This repo is a field guide to one developer's agent workflow, written so an agen
 3. [`docs/06-adaptation-playbook.md`](docs/06-adaptation-playbook.md): the step-by-step you will follow.
 4. Skim [`templates/`](templates/) and [`examples/`](examples/) before writing anything.
 
-Read the other docs when the matching situation comes up: briefs ([`01`](docs/01-briefs.md)), folder layout ([`02`](docs/02-folder-layout.md)), notes and decisions ([`03`](docs/03-memory-and-decisions.md)), tools/skills/secrets ([`04`](docs/04-tools-skills-secrets.md)), delegation and verification ([`05`](docs/05-delegation-and-verification.md)), tool-specific paths ([`07`](docs/07-tool-map.md)).
+Read the other docs when the matching situation comes up: orchestration and model tiers ([`08`](docs/08-orchestration-and-models.md)), briefs ([`01`](docs/01-briefs.md)), folder layout ([`02`](docs/02-folder-layout.md)), notes and decisions ([`03`](docs/03-memory-and-decisions.md)), tools/skills/secrets ([`04`](docs/04-tools-skills-secrets.md)), delegation and verification ([`05`](docs/05-delegation-and-verification.md)), tool-specific paths ([`07`](docs/07-tool-map.md)).
 
 ## Hard rules
 
@@ -20,6 +20,7 @@ Read the other docs when the matching situation comes up: briefs ([`01`](docs/01
 - **No installs, no accounts, no global changes without OK.** Do not install CLIs, add MCP servers, create repos, or edit files outside the user's project unless they asked.
 - **Keep it small.** A 40-line brief that is true beats a 400-line manual. Skip any pattern that does not solve a problem the user actually has.
 - **Know what you know.** Mark guesses as guesses, ask instead of inventing. Facts get a date and an owner.
+- **Stay harness-independent.** Briefs are Markdown, work is git; tool-specific config is optional hardening. Never push a model or harness change the user does not need. If they want parallel work, use the cheapest-capable-model split from [`docs/08`](docs/08-orchestration-and-models.md): strong model plans and reviews, cheap workers in their own worktrees (up to five), orchestrator reads every diff.
 
 ## Procedure (short form)
 

@@ -12,6 +12,8 @@ Starter files to **adapt**, not to copy verbatim. Every `<angle-bracket>` is a p
 | [`opencode.project.json`](opencode.project.json) | OpenCode project config to scope tools | Example: denies push/ssh/gh and disables extra MCP servers. Verify field names against current OpenCode docs. |
 | [`SKILL.md`](SKILL.md) | A skill folder | Put it at `.opencode/skills/<id>/SKILL.md` or the global skills dir. |
 | [`request.md`](request.md) | Asking another owner/session for a change | One line per request; don't edit their files yourself. |
+| [`worker-task.md`](worker-task.md) | Prompt for one cheap background worker | One outcome, scope, checks, report format, do-nots. See the filled-in [`examples/worker-task-example.md`](../examples/worker-task-example.md). |
+| [`CLAUDE.md`](CLAUDE.md) | One-line Claude Code bridge | `@AGENTS.md` import so `AGENTS.md` stays the only copy. Only if Claude Code doesn't pick up `AGENTS.md` on its own. |
 
 ## Notes on `opencode.project.json`
 

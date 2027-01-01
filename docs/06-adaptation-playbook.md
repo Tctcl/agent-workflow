@@ -4,7 +4,7 @@ Follow this after reading [`00-principles.md`](00-principles.md) and the repo's 
 
 ## Phase 1: Discover (read only)
 
-Look before asking. You are trying to learn five things: which agent tool(s) they use, what instruction files already exist, how projects are laid out, where the git repos are, and what tools/skills they already have.
+Look before asking. You are trying to learn six things: which agent tool(s) and models they have access to, what instruction files already exist, how projects are laid out, where the git repos are, what tools/skills they already have, and whether they run agents in parallel today.
 
 Useful checks (use the user's shell; on Windows try `pwsh` or `bash` as available):
 
@@ -18,6 +18,8 @@ find <projects-root> -maxdepth 3 -name .git -type d 2>/dev/null
 find <projects-root> -maxdepth 2 -type d 2>/dev/null
 # existing skills, commands, MCP config
 ls -la ~/.claude/skills ~/.config/opencode/skills <projects-root>/.opencode 2>/dev/null
+# which agent harnesses are installed
+which claude opencode codex gemini 2>/dev/null
 ```
 
 Read: existing briefs, READMEs, `opencode.json` / `.mcp.json` / `config.toml` (names only for any credentials), notes or handover docs, a recent commit log if the repo has one.
@@ -49,6 +51,8 @@ Match the user's actual pain to the smallest pattern that fixes it:
 | Agent cannot use your internal tools | Global tool note with discovery + safe flags | One entry per tool | [`04`](04-tools-skills-secrets.md) |
 | Long repeated instructions bloat the brief | Skill or slash command | One skill from a repeated procedure | [`04`](04-tools-skills-secrets.md) |
 | Parallel agents collide | Worktrees, scoped permissions, request files | Worktree rule + off-limits list | [`05`](05-delegation-and-verification.md) |
+| Agents are slow, expensive, or one model does everything | Cheapest-capable-model split: orchestrator + background workers | Add a `## Workers` section to the pilot brief; write one worker prompt; start with one worker | [`08`](08-orchestration-and-models.md) |
+| The setup is tied to one tool or vendor | Harness independence | Canonical `AGENTS.md` + git worktrees; tool-specific config stays optional hardening | [`07`](07-tool-map.md), [`08`](08-orchestration-and-models.md) |
 | You want to test a new tool safely | Scratch project in `labs/` with brief + log | `TESTLOG.md` | [`02`](02-folder-layout.md), [`04`](04-tools-skills-secrets.md) |
 | Shared facts contradict between projects | One canonical source + request file | A "shared facts" block | [`02`](02-folder-layout.md), [`05`](05-delegation-and-verification.md) |
 
@@ -79,7 +83,8 @@ Order of work:
 3. **Pilot repo brief** from [`templates/project-AGENTS.md`](../templates/project-AGENTS.md), filled with real facts. Merge into an existing `AGENTS.md`/`CLAUDE.md` if present; do not duplicate the README.
 4. **Notes / handover** for the pilot project: [`templates/NOTES.md`](../templates/NOTES.md). Seed it with only what is actually known. Leave the open questions open.
 5. **Scoped config** only if the user has a real risk to prevent. Use [`templates/opencode.project.json`](../templates/opencode.project.json) as a model for OpenCode; map to the tool otherwise.
-6. **A skill or command** only if they have a repeated procedure you already saw twice.
+6. **Worker conventions** only if they actually run parallel agents: add a `## Workers` section to the project or umbrella brief (spawn command, worktree path, branch pattern, cap of up to five, lead reviews every diff). Use [`templates/worker-task.md`](../templates/worker-task.md). Never hardcode model names the user has not confirmed they can run; date the names you do write.
+7. **A skill or command** only if they have a repeated procedure you already saw twice.
 
 While writing: every fact has a source in the user's files or answers. If you do not know a fact, write an open question, not a guess. No examples' names, paths, or facts anywhere. Keep existing custom sections the user had; add yours around them.
 
@@ -108,4 +113,6 @@ While writing: every fact has a source in the user's files or answers. If you do
 - Installing a CLI or MCP server without being asked.
 - Creating global config changes silently.
 - Filling unknown facts with plausible-sounding details.
+- Pitching parallel workers or a second harness before the repo has a brief and a way to check work.
+- Hardcoding models or CLIs the user does not have, or presenting today's model names as permanent.
 - Claiming a plan is "done" without checking the tool loads the files.

@@ -1,8 +1,19 @@
 # 07 · Tool map
 
-The patterns in this repo were built and tested with OpenCode on Windows, but they are tool-agnostic: a global note, per-project briefs, notes, skills, scoped config, worktrees. Only the file names and locations change.
+The patterns in this repo are harness-independent: a global note, per-project briefs, notes, skills, scoped config, worktrees. Only the file names and locations change.
 
 **Paths below are a starting point as of Jan 2027. Tools move things. If a path is missing, check the tool's docs or config folder, or ask the user.**
+
+## In practice: how the harnesses split up
+
+I use **Claude Code**, **OpenCode**, and **Antigravity** — mostly Claude Code and OpenCode. The same briefs and notes drive all three.
+
+- **Claude Code** is usually the orchestrator (strong model, e.g. Opus 5.6). It reads `CLAUDE.md`; if `AGENTS.md` is the canonical brief, add a one-line `CLAUDE.md` that imports it (`@AGENTS.md`, see [`templates/CLAUDE.md`](../templates/CLAUDE.md)) or symlink the two, so there is only one copy. Its Bash tool spawns workers with the OpenCode CLI (`opencode run ... </dev/null`; full command in [`08-orchestration-and-models.md`](08-orchestration-and-models.md)).
+- **OpenCode** runs the workers (cheap model, e.g. DeepSeek V4.1 Flash) in their own git worktrees. It can be the orchestrator too when that is the better fit, and reads `AGENTS.md` directly.
+- **Antigravity** is the third harness: planning and architecture on new builds, or a second opinion on a hard problem. It reads the same repo files and follows the same git rules.
+- Every tool-specific setting (permissions, MCP servers, model choice) is optional hardening. The portable assets are `AGENTS.md`, the notes, and git worktrees.
+
+Moving a project to another harness is copying content, not config: the brief stays `AGENTS.md`; a tool that wants `CLAUDE.md` gets `@AGENTS.md`; a tool that wants `GEMINI.md` gets the same content or a symlink. Model names belong in dated examples, never hardcoded into a repo's rules.
 
 ## Quick map
 

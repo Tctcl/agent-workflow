@@ -7,8 +7,10 @@ Write the list once, in the brief, in plain words. Typical gates:
 - Spending money, starting paid services or trials, changing plans or quotas.
 - Creating accounts, changing access, DNS, domains, or credentials.
 - Publishing or sending anything outside: posts, messages, emails, PRs to other people's repos, public repos, releases.
-- Deleting data, force-pushing, rewriting history, merging to main, deploying to production.
+- Deleting data, force-pushing, rewriting history, deploying to production, cutting a release.
 - Anything the project's brief marks as decided by the owner.
+
+Merging a *worker's* branch is a different gate: the orchestrator merges once it has read the diff and the checks pass. Workers never merge or push.
 
 Good rule: **the agent drafts, the human sends.** A marketing repo is a good example: agents write posts into `posts/drafts/`, the human copies and posts them, then moves the draft to `posts/posted/` with the URL. No agent ever posts, replies, or signs up for anything. This removes a whole class of mistakes without slowing anything down.
 
@@ -34,13 +36,15 @@ A request file is cheap and works:
 
 ## Delegating to worker agents
 
-For bigger tasks, a lead session can hand bounded work to workers. What makes it work:
+The short version lives here. The full pattern — model tiers, the exact spawn command, splitting work, escalation — is in [`08-orchestration-and-models.md`](08-orchestration-and-models.md).
 
-- **A worktree per task.** Branch `wt/<task>`, separate folder, only the folders named in the task. Remove it after merge. The main checkout stays clean.
-- **A bounded prompt.** What to change, which folders it may touch, what done looks like, which checks to run, and what not to do. Link to the brief instead of repeating it.
-- **A small cap.** Two to four workers at once, not twenty. One owner per area; shared contracts frozen while parallel work runs.
+For bigger tasks, a strong orchestrator hands bounded work to cheap workers running in the background on another harness (for example Claude Code driving the OpenCode CLI). What makes it work:
+
+- **A worktree per task.** Branch `wt/<slug>`, separate folder outside the main tree, only the folders named in the task. Remove it after merge. The main checkout stays clean.
+- **A bounded prompt.** One outcome, which folders it may touch, what done looks like, which checks to run, what not to do, and "stop and report after two attempts". Link to the brief instead of repeating it. Template: [`templates/worker-task.md`](../templates/worker-task.md).
+- **A cap you can review.** Up to five workers at once, and never more than the orchestrator can actually read; a project brief may set a lower cap. One owner per area; shared contracts and the lockfile are frozen while parallel work runs.
 - **Scoped permissions.** Workers get a project config that denies pushing, subagents, and unnecessary MCP servers. Protected paths (auth, billing, CI, infra, policy) are listed in the brief and off-limits.
-- **The lead reviews every diff.** Tests run, diff read, result verified. Workers do not merge and do not push. The human merges.
+- **The lead reviews every diff.** It reads the diff, not just the summary, runs the checks at the merge boundary, and verifies the result. Workers never push or merge.
 
 Workers report back: files changed, what was run, exact failures, what is left. "I think it works" is not a report.
 
