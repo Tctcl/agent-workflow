@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "build": {
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "ssh *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "scp *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "gh *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git push*",
+          "effect": "deny"
+        }
+      ]
+    }
+  },
+  "mcp": {
+    "servers": {
+      "browser": {
+        "type": "local",
+        "command": ["cmd", "/c", "exit", "0"],
+        "disabled": true
+      },
+      "library": {
+        "type": "local",
+        "command": ["cmd", "/c", "exit", "0"],
+        "disabled": true
+      }
+    }
+  }
+}

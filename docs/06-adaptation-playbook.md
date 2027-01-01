@@ -1,0 +1,111 @@
+# 06 · Adaptation playbook (for the agent)
+
+Follow this after reading [`00-principles.md`](00-principles.md) and the repo's root `AGENTS.md`. The goal is a small, real improvement to the user's setup, not a copy of this repo.
+
+## Phase 1: Discover (read only)
+
+Look before asking. You are trying to learn five things: which agent tool(s) they use, what instruction files already exist, how projects are laid out, where the git repos are, and what tools/skills they already have.
+
+Useful checks (use the user's shell; on Windows try `pwsh` or `bash` as available):
+
+```sh
+# instruction files (home + a sensible depth below the projects root)
+find ~ -maxdepth 3 \( -name AGENTS.md -o -name CLAUDE.md -o -name GEMINI.md \) 2>/dev/null
+# agent config dirs
+ls -la ~/.config/opencode ~/.codex ~/.claude ~/.gemini ~/.cursor 2>/dev/null
+# folder layout + where the repos are
+find <projects-root> -maxdepth 3 -name .git -type d 2>/dev/null
+find <projects-root> -maxdepth 2 -type d 2>/dev/null
+# existing skills, commands, MCP config
+ls -la ~/.claude/skills ~/.config/opencode/skills <projects-root>/.opencode 2>/dev/null
+```
+
+Read: existing briefs, READMEs, `opencode.json` / `.mcp.json` / `config.toml` (names only for any credentials), notes or handover docs, a recent commit log if the repo has one.
+
+Do not write anything in this phase. Note what already works: an existing `CLAUDE.md` full of good history should be merged into, not replaced.
+
+## Phase 2: Ask (at most five questions, one message)
+
+Ask only what discovery could not answer. Offer defaults so the user can say "whatever".
+
+1. Where do your projects live, and what are the main areas or products?
+2. Which agent tool(s) should this work for? (OpenCode, Claude Code, Codex, Cursor, more than one?)
+3. What must an agent never do without asking? (money, accounts, publishing, deleting, deploying, specific repos?)
+4. Which project should be the pilot? Pick one that is active and not on fire.
+5. Anything you already have that I should preserve — notes, handover docs, rules?
+
+If the user already answered something, skip it. If they do not care, choose the default, say so, and move on.
+
+## Phase 3: Fit (choose 1–3 patterns, not all of them)
+
+Match the user's actual pain to the smallest pattern that fixes it:
+
+| Symptom | Pattern | Start with | Details |
+| --- | --- | --- | --- |
+| Every session starts from zero; agent forgets decisions | Briefs + notes | `AGENTS.md` in pilot repo + `NOTES.md` | [`01`](01-briefs.md), [`03`](03-memory-and-decisions.md) |
+| Projects are a mess; agent edits the wrong folder | Layered folder tree with briefs at the right level | A tree overview + umbrella briefs | [`02`](02-folder-layout.md) |
+| Agent keeps making things up about the project | "Read first" pointers, dated facts, open questions | Repo brief with status line | [`01`](01-briefs.md), [`03`](03-memory-and-decisions.md) |
+| Agent acts outside its lane or posts/does risky things | Human gates + draft-only workspaces + scoped config | List of gates in brief; project config | [`05`](05-delegation-and-verification.md), [`04`](04-tools-skills-secrets.md) |
+| Agent cannot use your internal tools | Global tool note with discovery + safe flags | One entry per tool | [`04`](04-tools-skills-secrets.md) |
+| Long repeated instructions bloat the brief | Skill or slash command | One skill from a repeated procedure | [`04`](04-tools-skills-secrets.md) |
+| Parallel agents collide | Worktrees, scoped permissions, request files | Worktree rule + off-limits list | [`05`](05-delegation-and-verification.md) |
+| You want to test a new tool safely | Scratch project in `labs/` with brief + log | `TESTLOG.md` | [`02`](02-folder-layout.md), [`04`](04-tools-skills-secrets.md) |
+| Shared facts contradict between projects | One canonical source + request file | A "shared facts" block | [`02`](02-folder-layout.md), [`05`](05-delegation-and-verification.md) |
+
+Explicitly list what you are **not** doing and why. One working brief in the pilot project is a better outcome than ten empty templates.
+
+## Phase 4: Propose (then wait)
+
+Send a short plan before writing:
+
+```md
+Plan
+- new: <path> — <one line, why it earns its place>
+- merge into: <path> — <what changes>
+- config: <path> — <what it restricts/enables; global change? flag it>
+- skipping: <pattern> — <one-line reason>
+
+After this: <what the user should try first>
+```
+
+Rules for the plan: files only in the agreed scope; anything global (home config, skills dir, MCP config) flagged as global and confirmed separately; no installs; no accounts. Wait for a clear yes. If the user's original prompt already said "just do it", proceed but still keep the change small.
+
+## Phase 5: Apply
+
+Order of work:
+
+1. **Global note first**, only if they do not have one or it is missing tool facts. Keep under ~80 lines. Tools, credential locations, shared conventions. Nothing project-specific.
+2. **Umbrella / area brief** only where several repos share facts or ownership.
+3. **Pilot repo brief** from [`templates/project-AGENTS.md`](../templates/project-AGENTS.md), filled with real facts. Merge into an existing `AGENTS.md`/`CLAUDE.md` if present; do not duplicate the README.
+4. **Notes / handover** for the pilot project: [`templates/NOTES.md`](../templates/NOTES.md). Seed it with only what is actually known. Leave the open questions open.
+5. **Scoped config** only if the user has a real risk to prevent. Use [`templates/opencode.project.json`](../templates/opencode.project.json) as a model for OpenCode; map to the tool otherwise.
+6. **A skill or command** only if they have a repeated procedure you already saw twice.
+
+While writing: every fact has a source in the user's files or answers. If you do not know a fact, write an open question, not a guess. No examples' names, paths, or facts anywhere. Keep existing custom sections the user had; add yours around them.
+
+## Phase 6: Verify
+
+- The files are in the location the user's tool actually loads (check [`07-tool-map.md`](07-tool-map.md), or ask the tool).
+- Sizes are within budget; links and paths in new files resolve.
+- Fresh-session test: ask "I am about to change X in the pilot project. Which files do you read first and which rules apply?" The answer should name the right brief, read-first docs, and gates. If it cannot tell, the brief is missing something concrete.
+- If you can, run the agent from the pilot folder in a fresh session or subagent with read-only instructions and see what it loads.
+- No secret, token, or private hostname appears in any file you wrote.
+
+## Phase 7: Report
+
+- Files created / merged, with paths.
+- What you skipped and why.
+- What the user should review or correct (especially anything you had to assume).
+- The single next step: usually "do one real task in the pilot project and update `NOTES.md` when the owner decides something."
+- Suggest revisiting after a couple of weeks: delete rules that never mattered, fold new know-how into the brief or a skill.
+
+## Anti-patterns
+
+- Copying this repo's structure wholesale, or writing briefs for folders with no projects.
+- Replacing the user's existing `CLAUDE.md`/`AGENTS.md` with your own.
+- Writing a 300-line rules file. Long ≠ good.
+- Writing secrets or private hostnames into notes "so the agent can find them".
+- Installing a CLI or MCP server without being asked.
+- Creating global config changes silently.
+- Filling unknown facts with plausible-sounding details.
+- Claiming a plan is "done" without checking the tool loads the files.
